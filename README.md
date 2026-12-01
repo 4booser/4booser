@@ -27,19 +27,19 @@ I build applications from the API and database up to the interface. I like under
 
 ### `$ btop`
 
-<img src="assets/stats.svg" width="100%" alt="GitHub activity in btop: 6084 contributions in the last 365 days, peak 867 on 12 Nov 2026, 75-day current streak. Languages led by TypeScript 85.2%, C# 7.7%, HTML 3.4%.">
+<img src="assets/stats.svg" width="100%" alt="GitHub activity in btop: 6086 contributions in the last 365 days, peak 867 on 12 Nov 2026, 77-day current streak. Languages led by TypeScript 85.2%, C# 7.7%, HTML 3.4%.">
 
 <details>
 <summary><code>cat /var/log/github.summary</code></summary>
 
 | Metric | Value |
 | :-- | --: |
-| Contributions, last 365 days | 6,084 |
-| Active days, last 365 days | 151 |
-| Current streak, days | 75 |
-| Longest streak, days | 75 |
+| Contributions, last 365 days | 6,086 |
+| Active days, last 365 days | 153 |
+| Current streak, days | 77 |
+| Longest streak, days | 77 |
 | Busiest day | 867 on 12 Nov 2026 |
-| Commit contributions | 3,027 |
+| Commit contributions | 3,029 |
 | Pull requests (merged) | 45 (44) |
 | Issues | 207 |
 | Public repositories, own | 5 |
@@ -55,7 +55,7 @@ I build applications from the API and database up to the interface. I like under
 | PLpgSQL | 0.2% |
 | Swift | 0.2% |
 
-Snapshot 30 Nov 2026, 10:34 Kyiv time. The calendar is GitHub's own and includes
+Snapshot 1 Dec 2026, 04:22 Kyiv time. The calendar is GitHub's own and includes
 private activity the profile shows; languages, repositories and stars cover public, own, non-fork repositories only.
 
 </details>
@@ -141,4 +141,4 @@ GitHub Actions redraws it every six hours.
 Keep building. Keep asking why.
 ```
 
-<sub>Every image here is an SVG drawn from the GitHub API by <code>scripts/build.mjs</code>. Last build: 30 Nov 2026, 10:34 Kyiv time.</sub>
+<sub>Every image here is an SVG drawn from the GitHub API by <code>scripts/build.mjs</code>. Last build: 1 Dec 2026, 04:22 Kyiv time.</sub>
