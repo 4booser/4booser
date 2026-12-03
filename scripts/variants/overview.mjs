@@ -174,11 +174,11 @@ export async function render({ stats, config }) {
   const readme = (base) => `### Hi, I'm ${first}
 
 **${config.role}** in ${config.location} · ${config.experience} of experience.<br>
-${config.about}
+${config.intro ?? config.about}
 
 ${G.picture(base, "activity", "GitHub activity over the last 12 months", 'width="100%"')}
 
-#### Building
+#### Open source
 
 <p>
 ${stats.featured.map((p) => `<a href="${p.url}">${G.picture(base, `pin-${p.name.toLowerCase()}`, `${p.name}: ${p.description}`, 'width="49%"')}</a>`).join("\n")}
@@ -186,17 +186,22 @@ ${stats.featured.map((p) => `<a href="${p.url}">${G.picture(base, `pin-${p.name.
 
 ${stats.featured.map((p) => {
   const f = config.featured.find((x) => x.repo === p.name) ?? {};
-  const links = Object.entries(f.docs ?? {}).map(([k, v]) => `[${k}](${v})`).join(" · ");
-  return `<details>
-<summary><b>${p.name}</b> · under the hood</summary>
-<br>
-
-${f.summary ?? p.description}
+  const links = [["Code", p.url], ...Object.entries(f.docs ?? {})].map(([k, v]) => `[${k}](${v})`).join(" · ");
+  return `**[${p.name}](${p.url})** · ${f.summary ?? p.description}
 
 ${(f.notes ?? []).map((n) => `- ${n}`).join("\n")}
-${links ? `\n${links}\n` : ""}
-</details>`;
+
+<sub>${links}</sub>`;
 }).join("\n\n")}
+
+#### Private work
+
+<sub>Closed-source products and the infrastructure under them. Happy to walk through any of it.</sub>
+
+${(config.work ?? []).map((w) => `**${w.name}** · ${w.what}<br>
+${w.tags.map((t) => `\`${t}\``).join(" ")}
+
+${w.points.map((n) => `- ${n}`).join("\n")}`).join("\n\n")}
 
 #### Stack
 
@@ -211,10 +216,6 @@ ${stackLinks}
 </sub>
 
 </details>
-
-#### How I work
-
-${config.notes.map((n) => `- ${n}`).join("\n")}
 
 #### Get in touch
 
