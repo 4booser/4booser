@@ -8,7 +8,8 @@ on:
     branches: [main]
     paths: ["scripts/**", ".github/workflows/profile.yml"]
   schedule:
-    - cron: "17 */6 * * *"
+    # Once a day, 06:17 UTC (08:17 / 09:17 Kyiv).
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:

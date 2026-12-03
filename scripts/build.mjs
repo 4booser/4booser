@@ -8,7 +8,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { config } from "./config.mjs";
 import * as lib from "./lib/svg.mjs";
 
-const ALL = ["tty", "blueprint", "orbit"];
+const ALL = ["overview", "pulse", "console", "tty", "blueprint", "orbit"];
 const args = new Set(process.argv.slice(2));
 const all = args.has("--all");
 const dryRun = args.has("--dry-run");

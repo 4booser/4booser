@@ -903,7 +903,7 @@ ${projectText}
 **[This profile](https://github.com/${config.login}/${config.login}/tree/main/scripts)**
 
 A dependency-free Node script reads the GitHub API and draws every image on this page.
-GitHub Actions redraws it every six hours.
+GitHub Actions redraws it once a day.
 
 ### \`$ eza --tree ~/stack\`
 

@@ -9,13 +9,13 @@ node scripts/build.mjs                                       # → assets/*.svg 
 ```
 
 Node 22+ and no dependencies. `.github/workflows/profile.yml` renders every design as a check,
-then refreshes the stats every six hours and commits the result.
+then refreshes the stats once a day and commits the result.
 
 ## Changing things
 
 - **Text, links, stack, projects**: `config.mjs`. Renderers read everything personal from there.
-- **Design**: `variant` in `config.mjs` picks `tty`, `blueprint` or `orbit`.
-  `node scripts/build.mjs --all` renders all three into `preview/` (git-ignored) to compare.
+- **Design**: `variant` in `config.mjs` picks `overview`, `pulse`, `console`, `tty`, `blueprint` or `orbit`.
+  `node scripts/build.mjs --all` renders all of them into `preview/` (git-ignored) to compare.
 - **What gets counted**: languages, repositories and stars come from public, own, non-fork,
   non-archived repositories, excluding this one. The contribution calendar is GitHub's own and
   includes private activity only while the profile is set to show it.
