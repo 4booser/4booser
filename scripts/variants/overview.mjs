@@ -128,7 +128,7 @@ function stackCard({ config }, c) {
       const ty = y + 13 + line * LH;
       if (it.icon && G.hasIcon(it.icon)) {
         used.add(it.icon);
-        out.push(`<use href="#i-${it.icon}" transform="translate(${G.r(x)} ${G.r(ty - 10)}) scale(${G.r(IC / 24, 4)})"/>`);
+        out.push(`<use href="#${G.symbolRef(it.icon)}" x="${G.r(x)}" y="${G.r(ty - 10)}" width="${IC}" height="${IC}"/>`);
       } else {
         out.push(`<rect x="${G.r(x + 0.5)}" y="${G.r(ty - 9.5)}" width="${IC - 1}" height="${IC - 1}" rx="3" fill="none" stroke="${c.muted}" stroke-opacity=".55"/>`);
         out.push(G.t(x + IC / 2, ty - 0.5, it.name.replace(/^[^A-Za-z0-9]*/, "")[0].toUpperCase(), { size: 8, fill: c.muted, anchor: "middle", cls: "b mono" }));
@@ -140,7 +140,7 @@ function stackCard({ config }, c) {
   });
   y += 2;
   const defs = `<defs><clipPath id="sb"><rect x="0.5" y="0.5" width="${W - 1}" height="9999" rx="6"/></clipPath>` +
-    [...used].map((slug) => `<path id="i-${slug}" d="${G.iconPath(slug)}" fill="${G.brandColor(slug, c)}"/>`).join("") + "</defs>";
+    [...used].map((id) => G.iconSymbol(id, c)).join("") + "</defs>";
   return G.root({
     w: W, h: y,
     title: "Stack",

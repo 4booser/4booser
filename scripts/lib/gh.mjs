@@ -200,6 +200,7 @@ export function kyivTime(iso) {
 // Icon tiles and buttons
 
 import { icons } from "../icons.mjs";
+import { extra } from "../icons-extra.mjs";
 
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 const lum = (h) => {
@@ -252,7 +253,7 @@ export function button(label, { octicon, brand }, c) {
       t(36, 21, label, { fill: c.fg, cls: "b" }),
   });
 }
-export const hasIcon = (s) => Boolean(icons[s]);
+export const hasIcon = (s) => Boolean(icons[s] || extra[s]);
 
 /** A brand glyph at `size`, coloured to read on the theme's canvas. */
 export function brand(slug, x, y, size, c) {
@@ -263,3 +264,17 @@ THEMES.light.canvas = "#ffffff";
 THEMES.dark.canvas = "#0d1117";
 export const iconPath = (slug) => icons[slug].path;
 export const brandColor = (slug, c) => brandOn(icons[slug].hex, { ...c, tile: c.canvas });
+
+/**
+ * <symbol> for any icon id: a simple-icons slug (one path, brand colour) or an Iconify id
+ * (its own markup; monochrome sets draw with currentColor, set here to the text colour).
+ */
+export function iconSymbol(id, c) {
+  if (icons[id]) return `<symbol id="i-${id}" viewBox="0 0 24 24"><path d="${icons[id].path}" fill="${brandColor(id, c)}"/></symbol>`;
+  const e = extra[id];
+  const safe = id.replace(/[^a-z0-9-]/gi, "_");
+  // Ids inside multi-colour logos (gradients, masks) must stay unique per symbol.
+  const body = e.body.replace(/id="([^"]+)"/g, `id="${safe}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#${safe}-$1)`).replace(/href="#([^"]+)"/g, `href="#${safe}-$1"`);
+  return `<symbol id="i-${safe}" viewBox="0 0 ${e.w} ${e.h}" color="${c.fg}">${body}</symbol>`;
+}
+export const symbolRef = (id) => `i-${id.replace(/[^a-z0-9-]/gi, "_")}`;
