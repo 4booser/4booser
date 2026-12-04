@@ -8,8 +8,8 @@ My main stack is TypeScript end to end: Node.js, NestJS and Bun on the server, R
 #### Open source
 
 <p>
-<a href="https://github.com/4booser/Shifter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pin-shifter-dark.svg"><img src="assets/pin-shifter-light.svg" alt="Shifter: Shift planning and earnings tracking for people paid by the hour." width="49%"></picture></a>
-<a href="https://github.com/4booser/Polypsy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pin-polypsy-dark.svg"><img src="assets/pin-polypsy-light.svg" alt="Polypsy: A pilot platform for assessment workflows. In late beta: clinical validation is still ahead." width="49%"></picture></a>
+<a href="https://github.com/4booser/Shifter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pin-shifter-dark.svg"><img src="assets/pin-shifter-light.svg" alt="Shifter: Shift planning and earnings for hourly work." width="49%"></picture></a>
+<a href="https://github.com/4booser/Polypsy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pin-polypsy-dark.svg"><img src="assets/pin-polypsy-light.svg" alt="Polypsy: Assessment platform in late beta: questionnaires, scoring." width="49%"></picture></a>
 </p>
 
 **[Shifter](https://github.com/4booser/Shifter)** · Shift calendar with overtime, tips and deductions. Next.js web, Expo app, .NET API.
