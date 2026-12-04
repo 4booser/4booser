@@ -1,7 +1,7 @@
 ### Hi, I'm Alex
 
-**Backend-first developer** in Kyiv, Ukraine · 3+ years of experience.<br>
-I build products end to end: Rust and .NET services, PostgreSQL, web and mobile clients, and the Kubernetes cluster they run on. Most of it runs in restaurants and a clinic.
+**Full-stack JavaScript developer** in Kyiv, Ukraine · 3+ years of experience.<br>
+My main stack is TypeScript end to end: Node.js, NestJS and Bun on the server, React and Next.js on the web, React Native with Expo on mobile, PostgreSQL underneath. Rust, Swift and .NET when a project needs them.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="GitHub activity over the last 12 months" width="100%"></picture>
 
@@ -12,57 +12,56 @@ I build products end to end: Rust and .NET services, PostgreSQL, web and mobile 
 <a href="https://github.com/4booser/Polypsy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pin-polypsy-dark.svg"><img src="assets/pin-polypsy-light.svg" alt="Polypsy: A pilot platform for assessment workflows. In late beta: clinical validation is still ahead." width="49%"></picture></a>
 </p>
 
-**[Shifter](https://github.com/4booser/Shifter)** · A calendar, overtime calculations, tips, deductions, and a clear picture of what a working day earns.
+**[Shifter](https://github.com/4booser/Shifter)** · Shift calendar with overtime, tips and deductions. Next.js web, Expo app, .NET API.
 
-- Earnings rules (overtime, tips, deductions) live on the server, so web and mobile show the same number.
-- Auth on rotating refresh tokens with reuse detection, Google sign-in, separate token database.
-- Tests catch unsafe migrations and wrong column defaults before they reach production.
-- Expo app with native Swift modules: a Live Activity for the running shift and voice dictation.
+- Earnings rules live on the server: web and mobile show the same number.
+- Rotating refresh tokens with reuse detection, Google sign-in, separate token database.
+- Tests block unsafe migrations and wrong column defaults.
+- Native Swift modules in the Expo app: Live Activity for the running shift, voice dictation.
 
 <sub>[Code](https://github.com/4booser/Shifter) · [Architecture & setup](https://github.com/4booser/Shifter#readme)</sub>
 
-**[Polypsy](https://github.com/4booser/Polypsy)** · Questionnaires, scoring, appointments, role-based workspaces, and a shared web/mobile core. Currently in late beta; clinical validation and clinical use are still ahead.
+**[Polypsy](https://github.com/4booser/Polypsy)** · TypeScript monorepo: Bun + Hono API, React web, React Native app. Late beta, not clinically validated yet.
 
-- One scoring engine, zod schemas and dictionaries shared by the API, web and mobile apps.
-- PostgreSQL row-level security under the role checks; audit trail and revision checks on clinical records.
-- Risk alerts from scores; appointments, conclusions, safety plans and referrals around the results.
-- Three languages end to end; tests fail on any hard-coded string in server, web or mobile code.
+- One scoring engine, zod schemas and dictionaries shared by API, web and mobile.
+- PostgreSQL row-level security under the role checks; audit trail on clinical records.
+- Risk alerts from scores; appointments, conclusions, safety plans, referrals.
+- Three languages; tests fail on any hard-coded string.
 
 <sub>[Code](https://github.com/4booser/Polypsy) · [Architecture](https://github.com/4booser/Polypsy/blob/main/docs/ARCHITECTURE.md)</sub>
 
 #### Private work
 
-<sub>Closed-source products and the infrastructure under them. Happy to walk through any of it.</sub>
+<sub>Closed source.</sub>
 
-**Sellix** · Restaurant POS for Ukraine: iPad till, iPhone waiter, kitchen display, Mac, back office, guest web.<br>
-`Rust` `SwiftUI` `PostgreSQL` `React` `Preact`
+**Sellix** · Restaurant POS: iPad till, waiter app, kitchen display, back office, guest web.<br>
+`Rust` `SwiftUI` `TypeScript` `React` `PostgreSQL`
 
-- Rust core (domain, deterministic engine, SQLite WAL event log) runs inside the Apple app through UniFFI; the same domain crate runs in the cloud.
-- A hub in the venue is the single writer that orders events over WebSockets, so the floor keeps working offline and syncs to the cloud later.
-- Own software cash register (ПРРО): fiscal XML for the tax service, offline numbering, hash chain, an isolated qualified e-signature service; Checkbox as an alternative.
-- ESC/POS printing over TCP 9100 with a persistent queue, PrivatBank card terminals, benches with performance budgets.
+- Rust core inside the SwiftUI app via UniFFI; the same domain crate runs in the cloud.
+- In-venue hub orders events over WebSockets: the floor works offline and syncs later.
+- Own software cash register (ПРРО): fiscal XML, offline numbering, hash chain, isolated e-signature service.
+- ESC/POS printing with a persistent queue, PrivatBank card terminals.
 
-**BarStock + Syrve Dashboard** · Stock control and analytics for restaurants running Syrve.<br>
-`NestJS` `React` `Expo` `PostgreSQL`
+**BarStock + Syrve Dashboard** · Stock control and analytics for Syrve restaurants.<br>
+`TypeScript` `NestJS` `React` `Expo` `PostgreSQL`
 
-- Weighted-average cost per base unit, recalculated up the recipe tree when a component price changes; reversals take their effect back.
-- Stock takes counted from several devices at once with live updates; each closed Syrve sales day is posted as consumption.
-- Invoice photos and PDFs (iPhone HEIC too) recognised by Azure Document Intelligence and matched to the catalogue with memory per supplier; a Telegram bot takes invoices from chat.
-- Owner AI chat over order data, scoped to the selected dates; Expo app with a home-screen widget, shipped through TestFlight.
+- Weighted-average cost, recalculated up the recipe tree on every price change.
+- Multi-device stock takes with live updates; closed Syrve sales days posted as consumption.
+- Invoice OCR via Azure Document Intelligence, matched per supplier; Telegram bot for invoices.
+- AI chat over order data; Expo app with a home-screen widget on TestFlight.
 
-**Infrastructure** · The cluster everything above runs on.<br>
+**Infrastructure** · The cluster all of the above runs on.<br>
 `k3s` `Flux CD` `CloudNativePG` `Cloudflare`
 
-- k3s with no public entry: traffic comes in through Cloudflare Tunnel, the Kubernetes API only through an SSH tunnel.
-- GitOps: GitHub Actions builds images, a commit to the Flux repo deploys them; migrations run as a Job before services start.
-- Postgres on CloudNativePG, daily backups to R2, a policy that stops data from being deleted by a manifest change.
-- Secrets live in git encrypted with SOPS + age; monitoring in Grafana Cloud; each decision is written down as an ADR.
+- k3s with no public entry: Cloudflare Tunnel in, Kubernetes API over SSH only.
+- GitOps: Actions builds images, Flux deploys; migrations run as a Job first.
+- CloudNativePG with daily backups to R2; SOPS + age secrets; Grafana Cloud monitoring.
 
-**JUICE** · Website and back office for a Kyiv nightclub.<br>
-`Astro` `three.js` `Turso`
+**JUICE** · Site and back office for a Kyiv nightclub.<br>
+`TypeScript` `Astro` `three.js` `Turso`
 
-- A 3D scene of the club and table booking on a 3D floor plan (three.js with post-processing).
-- Back office for the month: events with posters, DJ line-ups, table requests, roles; SSR on Vercel with Turso.
+- 3D club scene and table booking on a 3D floor plan.
+- Back office: events, line-ups, table requests, roles; SSR on Vercel.
 
 #### Stack
 

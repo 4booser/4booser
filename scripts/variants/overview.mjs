@@ -196,7 +196,7 @@ ${(f.notes ?? []).map((n) => `- ${n}`).join("\n")}
 
 #### Private work
 
-<sub>Closed-source products and the infrastructure under them. Happy to walk through any of it.</sub>
+<sub>Closed source.</sub>
 
 ${(config.work ?? []).map((w) => `**${w.name}** · ${w.what}<br>
 ${w.tags.map((t) => `\`${t}\``).join(" ")}

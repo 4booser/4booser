@@ -7,43 +7,40 @@ export const config = {
 
   login: "4booser",
   name: "Alex",
-  role: "Backend-first developer",
+  role: "Full-stack JavaScript developer",
   location: "Kyiv, Ukraine",
   coords: "50.4501° N, 30.5234° E",
   experience: "3+ years",
-  tagline: "Backend-first, full-stack when needed. Building things I can explain.",
+  tagline: "Full-stack JavaScript: TypeScript from the database to the phone.",
 
   // `$ whoami` in the README, as key = value lines.
   whoami: [
     ["name", "Alex / 4booser"],
     ["location", "Kyiv, Ukraine"],
-    ["focus", "backend engineering + full-stack applications"],
-    ["building", "Shifter, Polypsy, and the tools around them"],
-    ["interests", "API design, authentication, Linux, debugging"],
-    ["approach", "follow the request; understand the failure"],
-    ["offscreen", "basketball, music, making Linux feel like home"],
+    ["focus", "full-stack JavaScript / TypeScript"],
+    ["stack", "Node.js, NestJS, Bun, React, Next.js, React Native, PostgreSQL"],
+    ["building", "Shifter, Polypsy, Sellix, BarStock"],
+    ["interests", "API design, auth, Linux, debugging"],
+    ["offscreen", "basketball, music"],
   ],
   // First paragraph of the "overview" README.
   intro:
-    "I build products end to end: Rust and .NET services, PostgreSQL, web and mobile clients, " +
-    "and the Kubernetes cluster they run on. Most of it runs in restaurants and a clinic.",
+    "My main stack is TypeScript end to end: Node.js, NestJS and Bun on the server, React and Next.js on the web, " +
+    "React Native with Expo on mobile, PostgreSQL underneath. Rust, Swift and .NET when a project needs them.",
   about:
-    "I build applications from the API and database up to the interface. " +
-    "I like understanding what happens between a click, a request, and a saved record, " +
-    "especially when one of those steps goes wrong.",
+    "Full-stack JavaScript developer. Main stack: TypeScript, Node.js, React, React Native, PostgreSQL.",
 
   // `$ cat engineering.notes`
   notes: [
     "Trace the request through the whole system before choosing where to fix it.",
     "Keep business rules in one place and make important assumptions testable.",
     "Treat authentication, migrations, and deployment as part of the product.",
-    "Understand the trade-off well enough to explain it in plain language.",
   ],
 
   // What is on the bench right now. Shown in the hero of every variant.
   now: [
     "Shifter: shift planning and earnings for hourly work",
-    "Polypsy: assessment platform pilot, in late beta",
+    "Polypsy: assessment platform, late beta",
     "4booser: this profile, drawn from the GitHub API",
   ],
 
@@ -60,78 +57,73 @@ export const config = {
   featured: [
     {
       repo: "Shifter",
-      blurb: "Shift planning and earnings tracking for people paid by the hour.",
+      blurb: "Shift planning and earnings for hourly work.",
       stack: ["C#", "ASP.NET Core / .NET 10", "React / Next.js", "PostgreSQL", "Docker"],
-      summary:
-        "A calendar, overtime calculations, tips, deductions, and a clear picture of what a working day earns.",
+      summary: "Shift calendar with overtime, tips and deductions. Next.js web, Expo app, .NET API.",
       notes: [
-        "Earnings rules (overtime, tips, deductions) live on the server, so web and mobile show the same number.",
-        "Auth on rotating refresh tokens with reuse detection, Google sign-in, separate token database.",
-        "Tests catch unsafe migrations and wrong column defaults before they reach production.",
-        "Expo app with native Swift modules: a Live Activity for the running shift and voice dictation.",
+        "Earnings rules live on the server: web and mobile show the same number.",
+        "Rotating refresh tokens with reuse detection, Google sign-in, separate token database.",
+        "Tests block unsafe migrations and wrong column defaults.",
+        "Native Swift modules in the Expo app: Live Activity for the running shift, voice dictation.",
       ],
       docs: { "Architecture & setup": "https://github.com/4booser/Shifter#readme" },
     },
     {
       repo: "Polypsy",
-      blurb: "A pilot platform for assessment workflows. In late beta: clinical validation is still ahead.",
+      blurb: "Assessment platform: questionnaires, scoring, appointments. Late beta.",
       stack: ["TypeScript", "Bun / Hono", "React / React Native", "PostgreSQL", "Drizzle"],
-      summary:
-        "Questionnaires, scoring, appointments, role-based workspaces, and a shared web/mobile core. " +
-        "Currently in late beta; clinical validation and clinical use are still ahead.",
+      summary: "TypeScript monorepo: Bun + Hono API, React web, React Native app. Late beta, not clinically validated yet.",
       notes: [
-        "One scoring engine, zod schemas and dictionaries shared by the API, web and mobile apps.",
-        "PostgreSQL row-level security under the role checks; audit trail and revision checks on clinical records.",
-        "Risk alerts from scores; appointments, conclusions, safety plans and referrals around the results.",
-        "Three languages end to end; tests fail on any hard-coded string in server, web or mobile code.",
+        "One scoring engine, zod schemas and dictionaries shared by API, web and mobile.",
+        "PostgreSQL row-level security under the role checks; audit trail on clinical records.",
+        "Risk alerts from scores; appointments, conclusions, safety plans, referrals.",
+        "Three languages; tests fail on any hard-coded string.",
       ],
       docs: { Architecture: "https://github.com/4booser/Polypsy/blob/main/docs/ARCHITECTURE.md" },
     },
   ],
 
-
   // Private work: described, not linked. Shown under the public projects.
   work: [
     {
       name: "Sellix",
-      what: "Restaurant POS for Ukraine: iPad till, iPhone waiter, kitchen display, Mac, back office, guest web.",
-      tags: ["Rust", "SwiftUI", "PostgreSQL", "React", "Preact"],
+      what: "Restaurant POS: iPad till, waiter app, kitchen display, back office, guest web.",
+      tags: ["Rust", "SwiftUI", "TypeScript", "React", "PostgreSQL"],
       points: [
-        "Rust core (domain, deterministic engine, SQLite WAL event log) runs inside the Apple app through UniFFI; the same domain crate runs in the cloud.",
-        "A hub in the venue is the single writer that orders events over WebSockets, so the floor keeps working offline and syncs to the cloud later.",
-        "Own software cash register (ПРРО): fiscal XML for the tax service, offline numbering, hash chain, an isolated qualified e-signature service; Checkbox as an alternative.",
-        "ESC/POS printing over TCP 9100 with a persistent queue, PrivatBank card terminals, benches with performance budgets.",
+        "Rust core inside the SwiftUI app via UniFFI; the same domain crate runs in the cloud.",
+        "In-venue hub orders events over WebSockets: the floor works offline and syncs later.",
+        "Own software cash register (ПРРО): fiscal XML, offline numbering, hash chain, isolated e-signature service.",
+        "ESC/POS printing with a persistent queue, PrivatBank card terminals.",
       ],
     },
     {
       name: "BarStock + Syrve Dashboard",
-      what: "Stock control and analytics for restaurants running Syrve.",
-      tags: ["NestJS", "React", "Expo", "PostgreSQL"],
+      what: "Stock control and analytics for Syrve restaurants.",
+      tags: ["TypeScript", "NestJS", "React", "Expo", "PostgreSQL"],
       points: [
-        "Weighted-average cost per base unit, recalculated up the recipe tree when a component price changes; reversals take their effect back.",
-        "Stock takes counted from several devices at once with live updates; each closed Syrve sales day is posted as consumption.",
-        "Invoice photos and PDFs (iPhone HEIC too) recognised by Azure Document Intelligence and matched to the catalogue with memory per supplier; a Telegram bot takes invoices from chat.",
-        "Owner AI chat over order data, scoped to the selected dates; Expo app with a home-screen widget, shipped through TestFlight.",
+        "Weighted-average cost, recalculated up the recipe tree on every price change.",
+        "Multi-device stock takes with live updates; closed Syrve sales days posted as consumption.",
+        "Invoice OCR via Azure Document Intelligence, matched per supplier; Telegram bot for invoices.",
+        "AI chat over order data; Expo app with a home-screen widget on TestFlight.",
       ],
     },
     {
       name: "Infrastructure",
-      what: "The cluster everything above runs on.",
+      what: "The cluster all of the above runs on.",
       tags: ["k3s", "Flux CD", "CloudNativePG", "Cloudflare"],
       points: [
-        "k3s with no public entry: traffic comes in through Cloudflare Tunnel, the Kubernetes API only through an SSH tunnel.",
-        "GitOps: GitHub Actions builds images, a commit to the Flux repo deploys them; migrations run as a Job before services start.",
-        "Postgres on CloudNativePG, daily backups to R2, a policy that stops data from being deleted by a manifest change.",
-        "Secrets live in git encrypted with SOPS + age; monitoring in Grafana Cloud; each decision is written down as an ADR.",
+        "k3s with no public entry: Cloudflare Tunnel in, Kubernetes API over SSH only.",
+        "GitOps: Actions builds images, Flux deploys; migrations run as a Job first.",
+        "CloudNativePG with daily backups to R2; SOPS + age secrets; Grafana Cloud monitoring.",
       ],
     },
     {
       name: "JUICE",
-      what: "Website and back office for a Kyiv nightclub.",
-      tags: ["Astro", "three.js", "Turso"],
+      what: "Site and back office for a Kyiv nightclub.",
+      tags: ["TypeScript", "Astro", "three.js", "Turso"],
       points: [
-        "A 3D scene of the club and table booking on a 3D floor plan (three.js with post-processing).",
-        "Back office for the month: events with posters, DJ line-ups, table requests, roles; SSR on Vercel with Turso.",
+        "3D club scene and table booking on a 3D floor plan.",
+        "Back office: events, line-ups, table requests, roles; SSR on Vercel.",
       ],
     },
   ],
