@@ -70,7 +70,7 @@ export const config = {
     },
     {
       repo: "Polypsy",
-      blurb: "Assessment platform: questionnaires, scoring, appointments. Late beta.",
+      blurb: "Assessment platform in late beta: questionnaires, scoring.",
       stack: ["TypeScript", "Bun / Hono", "React / React Native", "PostgreSQL", "Drizzle"],
       summary: "TypeScript monorepo: Bun + Hono API, React web, React Native app. Late beta, not clinically validated yet.",
       notes: [
